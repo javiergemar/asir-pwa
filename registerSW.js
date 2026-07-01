@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/asir-pwa/sw.js', { scope: '/asir-pwa/' })})}

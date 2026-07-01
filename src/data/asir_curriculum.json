@@ -1,0 +1,798 @@
+{
+  "modules": [
+    {
+      "id": "PAR",
+      "title": "Planificación y Administración de Redes",
+      "shortTitle": "PAR",
+      "year": 1,
+      "icon": "🌐",
+      "color": "#6C63FF",
+      "difficulty": 1,
+      "difficultyLabel": "Muy Difícil",
+      "description": "Diseño, configuración y gestión de redes locales y de área extensa. Fundamento del perfil ASIR.",
+      "levels": [
+        {
+          "id": "PAR-L1",
+          "title": "Modelo OSI y TCP/IP",
+          "xpReward": 30,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "PAR-L1-F1",
+              "front": "¿Cuántas capas tiene el Modelo OSI y cuál es su propósito?",
+              "back": "7 capas (Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación). Su propósito es estandarizar las comunicaciones entre sistemas heterogéneos mediante capas independientes con funciones bien definidas."
+            },
+            {
+              "id": "PAR-L1-F2",
+              "front": "¿Qué función realiza la capa de Red (Capa 3) del modelo OSI?",
+              "back": "Enrutamiento y direccionamiento lógico (IP). Decide el mejor camino para los paquetes entre redes distintas. Protocolos: IP, ICMP, OSPF, RIP."
+            },
+            {
+              "id": "PAR-L1-F3",
+              "front": "¿Qué diferencia hay entre TCP y UDP?",
+              "back": "TCP (orientado a conexión): fiable, con acuse de recibo (ACK), control de flujo y congestión. UDP (sin conexión): no fiable, sin ACK, pero más rápido. TCP → HTTP, FTP. UDP → DNS, streaming, VoIP."
+            },
+            {
+              "id": "PAR-L1-F4",
+              "front": "¿Qué es el Three-Way Handshake de TCP?",
+              "back": "Proceso de establecimiento de conexión TCP: 1) SYN (cliente→servidor), 2) SYN-ACK (servidor→cliente), 3) ACK (cliente→servidor). Garantiza que ambos extremos están listos para comunicarse."
+            },
+            {
+              "id": "PAR-L1-F5",
+              "front": "¿Cuál es la diferencia entre dirección IP pública y privada?",
+              "back": "Pública: única en Internet, asignada por IANA/ISP. Privada: uso interno en LAN, no enrutables en Internet. Rangos privados: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 (RFC 1918)."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "PAR-L1-Q1",
+              "question": "¿En qué capa del modelo OSI trabaja un switch gestionable con VLANs?",
+              "options": ["Capa 1 - Física", "Capa 2 - Enlace de Datos", "Capa 3 - Red", "Capa 4 - Transporte"],
+              "correct": 1,
+              "explanation": "Los switches trabajan en capa 2 usando direcciones MAC. Los switches de capa 3 (multicapa) también pueden enrutar entre VLANs."
+            },
+            {
+              "id": "PAR-L1-Q2",
+              "question": "¿Qué protocolo de capa 4 garantiza la entrega ordenada y sin errores de los segmentos?",
+              "options": ["UDP", "ICMP", "TCP", "ARP"],
+              "correct": 2,
+              "explanation": "TCP (Transmission Control Protocol) es orientado a conexión y garantiza entrega fiable mediante números de secuencia y acuses de recibo."
+            },
+            {
+              "id": "PAR-L1-Q3",
+              "question": "¿Cuál de estas direcciones IP pertenece al rango privado RFC 1918?",
+              "options": ["8.8.8.8", "172.20.5.1", "200.10.1.5", "11.0.0.1"],
+              "correct": 1,
+              "explanation": "172.20.5.1 pertenece al rango 172.16.0.0/12 (172.16.x.x – 172.31.x.x), definido como privado en RFC 1918."
+            },
+            {
+              "id": "PAR-L1-Q4",
+              "question": "¿Qué paso va segundo en el Three-Way Handshake TCP?",
+              "options": ["ACK del cliente", "SYN del cliente", "SYN-ACK del servidor", "FIN del servidor"],
+              "correct": 2,
+              "explanation": "El orden es: 1.SYN → 2.SYN-ACK → 3.ACK. El servidor responde con SYN-ACK confirmando el SYN recibido."
+            }
+          ]
+        },
+        {
+          "id": "PAR-L2",
+          "title": "Subnetting y VLSM",
+          "xpReward": 40,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "PAR-L2-F1",
+              "front": "¿Qué es VLSM y por qué se usa?",
+              "back": "Variable Length Subnet Mask: permite usar máscaras de tamaño variable en diferentes subredes del mismo espacio de direccionamiento. Optimiza el uso de IPs asignando bloques proporcionales al número de hosts necesarios."
+            },
+            {
+              "id": "PAR-L2-F2",
+              "front": "¿Cómo calcular el número de hosts válidos en una subred /27?",
+              "back": "Hosts = 2^(32-27) - 2 = 2^5 - 2 = 32 - 2 = 30 hosts válidos. Se restan 2: la dirección de red y la de broadcast."
+            },
+            {
+              "id": "PAR-L2-F3",
+              "front": "¿Qué es CIDR (Classless Inter-Domain Routing)?",
+              "back": "Sistema de notación de direcciones IP con prefijo de red variable (ej. 192.168.1.0/24). Sustituyó a las clases fijas A/B/C, permitiendo aggregation de rutas y uso eficiente del espacio IPv4."
+            },
+            {
+              "id": "PAR-L2-F4",
+              "front": "¿Cuál es la dirección de broadcast de la red 192.168.10.0/28?",
+              "back": "/28 → máscara 255.255.255.240 → bloque de 16 IPs. Red: 192.168.10.0, Broadcast: 192.168.10.15, Hosts válidos: .1 a .14 (14 hosts)."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "PAR-L2-Q1",
+              "question": "¿Cuántas subredes se crean al dividir 192.168.1.0/24 en subredes /26?",
+              "options": ["2", "4", "8", "16"],
+              "correct": 1,
+              "explanation": "De /24 a /26 se toman 2 bits prestados: 2² = 4 subredes de 64 IPs cada una (62 hosts válidos)."
+            },
+            {
+              "id": "PAR-L2-Q2",
+              "question": "¿Qué dirección es la de RED en la subred 10.0.0.64/26?",
+              "options": ["10.0.0.63", "10.0.0.64", "10.0.0.65", "10.0.0.127"],
+              "correct": 1,
+              "explanation": "La dirección de red es la primera del bloque: 10.0.0.64. La de broadcast sería 10.0.0.127."
+            },
+            {
+              "id": "PAR-L2-Q3",
+              "question": "¿Cuántos hosts válidos permite una subred con máscara /29?",
+              "options": ["6", "8", "14", "30"],
+              "correct": 0,
+              "explanation": "2^(32-29) - 2 = 2^3 - 2 = 8 - 2 = 6 hosts válidos por subred /29."
+            }
+          ]
+        },
+        {
+          "id": "PAR-L3",
+          "title": "Enrutamiento: RIP, OSPF y BGP",
+          "xpReward": 50,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "PAR-L3-F1",
+              "front": "¿Qué diferencia hay entre enrutamiento estático y dinámico?",
+              "back": "Estático: el administrador configura manualmente cada ruta. No se adapta a cambios. Dinámico: protocolos (RIP, OSPF, BGP) intercambian información y calculan rutas automáticamente. Se adapta a fallos."
+            },
+            {
+              "id": "PAR-L3-F2",
+              "front": "¿Qué métrica usa RIPv2 y cuál es su límite máximo de saltos?",
+              "back": "RIPv2 usa número de saltos (hop count) como única métrica. Límite máximo: 15 saltos (16 = inalcanzable). Es un protocolo Distance Vector con actualizaciones cada 30 segundos."
+            },
+            {
+              "id": "PAR-L3-F3",
+              "front": "¿Qué algoritmo usa OSPF y qué ventaja tiene sobre RIP?",
+              "back": "OSPF usa el algoritmo de Dijkstra (SPF - Shortest Path First). Ventajas: sin límite de saltos, convergencia rápida, usa ancho de banda como métrica (cost), soporta VLSM, organiza redes en áreas."
+            },
+            {
+              "id": "PAR-L3-F4",
+              "front": "¿Qué es el protocolo BGP y en qué contexto se usa?",
+              "back": "BGP (Border Gateway Protocol): protocolo de enrutamiento entre Sistemas Autónomos (AS) de Internet. Es el 'protocolo de Internet'. Usado por ISPs y grandes organizaciones. Tipo Path Vector, muy configurable."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "PAR-L3-Q1",
+              "question": "¿Qué protocolo de enrutamiento NO tiene límite de saltos?",
+              "options": ["RIPv1", "RIPv2", "OSPF", "Ninguno de los anteriores"],
+              "correct": 2,
+              "explanation": "OSPF no tiene límite de saltos. RIP tiene un máximo de 15 saltos (16 = inalcanzable)."
+            },
+            {
+              "id": "PAR-L3-Q2",
+              "question": "¿Qué tipo de protocolo es OSPF?",
+              "options": ["Distance Vector", "Link State", "Path Vector", "Híbrido"],
+              "correct": 1,
+              "explanation": "OSPF es un protocolo Link State: cada router conoce la topología completa de su área y calcula el mejor camino con el algoritmo de Dijkstra."
+            },
+            {
+              "id": "PAR-L3-Q3",
+              "question": "¿Cada cuántos segundos envía RIPv2 sus actualizaciones de tabla de enrutamiento?",
+              "options": ["10", "30", "60", "90"],
+              "correct": 1,
+              "explanation": "RIPv2 envía actualizaciones broadcast/multicast cada 30 segundos por defecto a la dirección 224.0.0.9."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRI",
+      "title": "Servicios de Red e Internet",
+      "shortTitle": "SRI",
+      "year": 2,
+      "icon": "🔌",
+      "color": "#F59E0B",
+      "difficulty": 2,
+      "difficultyLabel": "Difícil",
+      "description": "Configuración y administración de servicios de red: DNS, DHCP, HTTP, FTP, correo electrónico y proxy.",
+      "levels": [
+        {
+          "id": "SRI-L1",
+          "title": "DNS: Sistema de Nombres de Dominio",
+          "xpReward": 30,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SRI-L1-F1",
+              "front": "¿Qué es el DNS y para qué sirve?",
+              "back": "Domain Name System: sistema jerárquico y distribuido que traduce nombres de dominio (www.ejemplo.es) a direcciones IP (93.184.216.34) y viceversa. Funciona mediante una estructura en árbol con servidores raíz, TLD y autoritativos."
+            },
+            {
+              "id": "SRI-L1-F2",
+              "front": "¿Qué diferencia hay entre DNS recursivo e iterativo?",
+              "back": "Recursivo: el servidor DNS resuelve completamente la consulta, preguntando a otros servidores si es necesario. Iterativo: el servidor devuelve la mejor respuesta que conoce (referral), y el cliente pregunta al siguiente. Los resolvers de ISP suelen ser recursivos."
+            },
+            {
+              "id": "SRI-L1-F3",
+              "front": "¿Qué son los registros A, AAAA, MX y CNAME en DNS?",
+              "back": "A: nombre → IPv4. AAAA: nombre → IPv6. MX: servidor de correo del dominio (con prioridad). CNAME: alias de otro nombre (ej. www → ejemplo.es). NS: servidor de nombres autoritativo. SOA: inicio de autoridad."
+            },
+            {
+              "id": "SRI-L1-F4",
+              "front": "¿Qué es el TTL en DNS y qué impacto tiene?",
+              "back": "Time To Live: tiempo en segundos que un registro DNS puede estar en caché. TTL alto = menos consultas al servidor, pero propagación de cambios más lenta. TTL bajo = cambios rápidos, pero más carga en servidores."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SRI-L1-Q1",
+              "question": "¿Qué tipo de registro DNS se usa para definir el servidor de correo de un dominio?",
+              "options": ["Registro A", "Registro CNAME", "Registro MX", "Registro PTR"],
+              "correct": 2,
+              "explanation": "El registro MX (Mail Exchanger) define qué servidor gestiona el correo del dominio. Se pueden tener varios con diferentes prioridades."
+            },
+            {
+              "id": "SRI-L1-Q2",
+              "question": "¿Qué puerto usa DNS por defecto?",
+              "options": ["53", "80", "443", "25"],
+              "correct": 0,
+              "explanation": "DNS usa el puerto 53, tanto UDP (consultas normales) como TCP (transferencias de zona y respuestas grandes)."
+            },
+            {
+              "id": "SRI-L1-Q3",
+              "question": "¿Qué registro DNS realiza resolución inversa (IP → nombre)?",
+              "options": ["Registro A", "Registro CNAME", "Registro MX", "Registro PTR"],
+              "correct": 3,
+              "explanation": "El registro PTR (Pointer) se usa en zonas inversas in-addr.arpa para resolver IPs a nombres de dominio."
+            }
+          ]
+        },
+        {
+          "id": "SRI-L2",
+          "title": "DHCP y Gestión de Direcciones",
+          "xpReward": 30,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SRI-L2-F1",
+              "front": "¿Cuáles son las 4 fases del proceso DHCP (DORA)?",
+              "back": "D: DISCOVER (cliente broadcast buscando servidor DHCP). O: OFFER (servidor ofrece IP disponible). R: REQUEST (cliente solicita la IP ofrecida). A: ACK (servidor confirma la asignación con lease time)."
+            },
+            {
+              "id": "SRI-L2-F2",
+              "front": "¿Qué es el lease time en DHCP y qué pasa cuando expira?",
+              "back": "Lease time: tiempo durante el cual el cliente puede usar la IP asignada. Al 50% del tiempo, el cliente intenta renovar con el mismo servidor. Al 87.5%, intenta con cualquier servidor. Si expira, debe reiniciar proceso DORA."
+            },
+            {
+              "id": "SRI-L2-F3",
+              "front": "¿Qué es una reserva DHCP y cómo funciona?",
+              "back": "Asignación estática por MAC: el servidor DHCP siempre asigna la misma IP a un dispositivo específico según su dirección MAC. Combina la comodidad de DHCP con la predictibilidad de IPs estáticas. Útil para servidores, impresoras."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SRI-L2-Q1",
+              "question": "¿Qué tipo de mensaje envía el cliente al inicio del proceso DHCP?",
+              "options": ["DHCP REQUEST unicast", "DHCP DISCOVER broadcast", "DHCP OFFER", "DHCP ACK"],
+              "correct": 1,
+              "explanation": "El proceso comienza con DHCP DISCOVER enviado en broadcast (255.255.255.255) porque el cliente aún no tiene IP asignada."
+            },
+            {
+              "id": "SRI-L2-Q2",
+              "question": "¿En qué porcentaje del lease time el cliente DHCP intenta renovar su IP por primera vez?",
+              "options": ["25%", "50%", "75%", "87.5%"],
+              "correct": 1,
+              "explanation": "Al alcanzar el 50% del lease time, el cliente envía un DHCP REQUEST unicast al servidor original para renovar la concesión."
+            }
+          ]
+        },
+        {
+          "id": "SRI-L3",
+          "title": "HTTP/HTTPS y Servidores Web",
+          "xpReward": 40,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SRI-L3-F1",
+              "front": "¿Qué diferencia hay entre HTTP y HTTPS?",
+              "back": "HTTP (puerto 80): protocolo sin cifrado, los datos viajan en texto plano. HTTPS (puerto 443): HTTP sobre TLS/SSL, cifrado end-to-end mediante certificados X.509. Garantiza confidencialidad, integridad y autenticación del servidor."
+            },
+            {
+              "id": "SRI-L3-F2",
+              "front": "¿Qué son los códigos de estado HTTP y cuáles son los más importantes?",
+              "back": "200 OK, 201 Created, 301 Moved Permanently, 302 Found, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error, 503 Service Unavailable. Grupos: 2xx=éxito, 3xx=redirección, 4xx=error cliente, 5xx=error servidor."
+            },
+            {
+              "id": "SRI-L3-F3",
+              "front": "¿Qué es un Virtual Host en Apache/Nginx?",
+              "back": "Permite alojar múltiples sitios web en el mismo servidor con una sola IP (Name-Based) o múltiples IPs (IP-Based). Apache usa bloques <VirtualHost>; Nginx usa bloques server{}. El servidor diferencia los sitios por la cabecera Host del request."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SRI-L3-Q1",
+              "question": "¿Qué código HTTP indica que un recurso se ha movido permanentemente?",
+              "options": ["200", "302", "301", "404"],
+              "correct": 2,
+              "explanation": "301 Moved Permanently indica redirección permanente. Los buscadores actualizan su índice. 302 Found es redirección temporal."
+            },
+            {
+              "id": "SRI-L3-Q2",
+              "question": "¿Qué puerto usa HTTPS por defecto?",
+              "options": ["80", "8080", "443", "8443"],
+              "correct": 2,
+              "explanation": "HTTPS usa el puerto TCP 443 por defecto. Es HTTP cifrado mediante TLS (Transport Layer Security)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ISO",
+      "title": "Implantación de Sistemas Operativos",
+      "shortTitle": "ISO",
+      "year": 1,
+      "icon": "💻",
+      "color": "#10B981",
+      "difficulty": 3,
+      "difficultyLabel": "Difícil",
+      "description": "Instalación, configuración y administración de sistemas operativos libres y propietarios (Linux y Windows Server).",
+      "levels": [
+        {
+          "id": "ISO-L1",
+          "title": "Sistemas de Ficheros y Particionado",
+          "xpReward": 25,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "ISO-L1-F1",
+              "front": "¿Qué diferencia hay entre MBR y GPT?",
+              "back": "MBR (Master Boot Record): hasta 4 particiones primarias, discos hasta 2TB, legacy BIOS. GPT (GUID Partition Table): hasta 128 particiones, discos >2TB, requiere UEFI, incluye redundancia (cabecera y tabla duplicadas al final del disco)."
+            },
+            {
+              "id": "ISO-L1-F2",
+              "front": "¿Qué sistema de ficheros usan Linux y Windows respectivamente?",
+              "back": "Linux: ext4 (por defecto), también XFS, Btrfs, ZFS. Windows: NTFS (por defecto), exFAT (externo), FAT32 (compatibilidad legacy). ext4 soporta journaling, tamaños de hasta 1 exabyte."
+            },
+            {
+              "id": "ISO-L1-F3",
+              "front": "¿Qué es el journaling en sistemas de ficheros?",
+              "back": "Mecanismo que registra los cambios pendientes en un log (journal) antes de escribirlos. Si hay corte de energía, el sistema puede recuperarse leyendo el journal. Soportado por: NTFS, ext3/4, XFS, Btrfs."
+            },
+            {
+              "id": "ISO-L1-F4",
+              "front": "¿Qué son los inodos en Linux?",
+              "back": "Estructura de datos que almacena los metadatos de un fichero: permisos, propietario, tamaño, fechas, punteros a bloques de datos. Cada fichero tiene exactamente un inodo. El directorio solo guarda nombre → número de inodo."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ISO-L1-Q1",
+              "question": "¿Cuál es la limitación de tamaño de disco del esquema de particionado MBR?",
+              "options": ["1 TB", "2 TB", "4 TB", "Sin límite"],
+              "correct": 1,
+              "explanation": "MBR usa direccionamiento de 32 bits con sectores de 512 bytes: máximo 2^32 × 512 bytes = 2 TB. GPT supera esta limitación."
+            },
+            {
+              "id": "ISO-L1-Q2",
+              "question": "¿Cuántas particiones primarias permite crear MBR como máximo?",
+              "options": ["2", "4", "8", "128"],
+              "correct": 1,
+              "explanation": "MBR permite un máximo de 4 particiones primarias. Se puede ampliar usando una partición extendida con unidades lógicas."
+            },
+            {
+              "id": "ISO-L1-Q3",
+              "question": "¿Qué sistema de ficheros de Linux incluye journaling y es el más usado actualmente?",
+              "options": ["FAT32", "ext2", "ext4", "NTFS"],
+              "correct": 2,
+              "explanation": "ext4 es el sistema de ficheros estándar de Linux, con journaling, soporte hasta 1 EB, y compatibilidad retroactiva con ext2/3."
+            }
+          ]
+        },
+        {
+          "id": "ISO-L2",
+          "title": "Permisos y Gestión de Usuarios Linux",
+          "xpReward": 35,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "ISO-L2-F1",
+              "front": "¿Cómo se interpretan los permisos rwxr-xr-- en Linux?",
+              "back": "Propietario (rwx): lectura+escritura+ejecución. Grupo (r-x): lectura+ejecución. Otros (r--): solo lectura. En octal: 7-5-4 = 754. Comando: chmod 754 fichero."
+            },
+            {
+              "id": "ISO-L2-F2",
+              "front": "¿Qué es el bit SUID y cuándo se usa?",
+              "back": "Set User ID: cuando un ejecutable tiene SUID, se ejecuta con los permisos del propietario del fichero, no del usuario que lo ejecuta. Ejemplo: /usr/bin/passwd tiene SUID de root para poder modificar /etc/shadow."
+            },
+            {
+              "id": "ISO-L2-F3",
+              "front": "¿Qué comando cambia el propietario de un fichero en Linux?",
+              "back": "chown usuario:grupo fichero. Ejemplos: chown root:root /etc/passwd, chown www-data:www-data /var/www/html. Para cambiar recursivamente: chown -R usuario:grupo directorio/."
+            },
+            {
+              "id": "ISO-L2-F4",
+              "front": "¿Qué ficheros del sistema contienen la información de usuarios y contraseñas en Linux?",
+              "back": "/etc/passwd: información básica (nombre, UID, GID, directorio home, shell). /etc/shadow: contraseñas cifradas con sal (acceso solo root). /etc/group: información de grupos. /etc/gshadow: contraseñas de grupos."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ISO-L2-Q1",
+              "question": "¿Qué valor octal representa los permisos rwxr-xr-x?",
+              "options": ["644", "755", "777", "750"],
+              "correct": 1,
+              "explanation": "rwx=7 (4+2+1), r-x=5 (4+0+1), r-x=5 → 755. Muy común para directorios y ejecutables del sistema."
+            },
+            {
+              "id": "ISO-L2-Q2",
+              "question": "¿En qué fichero se almacenan las contraseñas cifradas de los usuarios en Linux?",
+              "options": ["/etc/passwd", "/etc/users", "/etc/shadow", "/etc/security"],
+              "correct": 2,
+              "explanation": "/etc/shadow almacena las contraseñas hasheadas (con sal). Solo el usuario root puede leerlo, a diferencia de /etc/passwd que es legible por todos."
+            },
+            {
+              "id": "ISO-L2-Q3",
+              "question": "¿Qué comando añade un usuario al grupo 'sudo' en sistemas Debian/Ubuntu?",
+              "options": ["adduser usuario sudo", "usermod -aG sudo usuario", "groupadd sudo usuario", "gpasswd sudo usuario"],
+              "correct": 1,
+              "explanation": "usermod -aG sudo usuario añade el usuario al grupo sudo sin eliminar sus grupos actuales. El flag -a (append) es crucial para no perder otros grupos."
+            }
+          ]
+        },
+        {
+          "id": "ISO-L3",
+          "title": "Virtualización: KVM y VirtualBox",
+          "xpReward": 40,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "ISO-L3-F1",
+              "front": "¿Qué diferencia hay entre virtualización completa y paravirtualización?",
+              "back": "Virtualización completa: el SO huésped no sabe que está virtualizado (VirtualBox, VMware). Paravirtualización: el huésped sabe que está en VM y usa hypercalls para mayor rendimiento (Xen PV, KVM con virtio). Más eficiente pero requiere SO modificado."
+            },
+            {
+              "id": "ISO-L3-F2",
+              "front": "¿Qué es KVM y qué lo diferencia de VirtualBox?",
+              "back": "KVM (Kernel-based Virtual Machine): hipervisor tipo 1 integrado en el kernel Linux. Usa extensiones hardware (Intel VT-x/AMD-V). VirtualBox es tipo 2 (corre sobre SO anfitrión). KVM tiene menor overhead y es estándar en servidores Linux."
+            },
+            {
+              "id": "ISO-L3-F3",
+              "front": "¿Qué tipos de red existen en VirtualBox/KVM?",
+              "back": "NAT: VM accede a Internet, no accesible desde LAN. Bridge: VM en la misma red que el anfitrión (IP real). Host-Only: solo comunicación VM-anfitrión. Red Interna: solo entre VMs. En KVM: equivalentes con virsh/libvirt."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ISO-L3-Q1",
+              "question": "¿Qué tipo de hipervisor es KVM?",
+              "options": ["Tipo 2 (hosted)", "Tipo 1 (bare metal)", "Tipo 3 (cloud)", "Contenedor"],
+              "correct": 1,
+              "explanation": "KVM es un hipervisor tipo 1 porque está integrado en el kernel Linux. Accede directamente al hardware sin SO anfitrión intermedio."
+            },
+            {
+              "id": "ISO-L3-Q2",
+              "question": "¿Qué modo de red en VirtualBox permite a la VM tener su propia IP en la red local del anfitrión?",
+              "options": ["NAT", "Host-Only", "Red Interna", "Adaptador Puente (Bridge)"],
+              "correct": 3,
+              "explanation": "El Adaptador Puente conecta la VM directamente a la red física del anfitrión, obteniendo su propia IP del router/DHCP de la red local."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BDD",
+      "title": "Gestión de Bases de Datos",
+      "shortTitle": "BDD (ASGBD)",
+      "year": 2,
+      "icon": "🗄️",
+      "color": "#3B82F6",
+      "difficulty": 4,
+      "difficultyLabel": "Medio-Alto",
+      "description": "Diseño, implementación y administración de bases de datos relacionales con SQL. Módulo ASGBD.",
+      "levels": [
+        {
+          "id": "BDD-L1",
+          "title": "Modelo Relacional y SQL Básico",
+          "xpReward": 25,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "BDD-L1-F1",
+              "front": "¿Qué es una clave primaria (PRIMARY KEY) y qué restricciones impone?",
+              "back": "Columna(s) que identifican unívocamente cada fila de una tabla. Restricciones: NOT NULL (no puede ser nula), UNIQUE (no puede haber valores repetidos). Una tabla solo puede tener una PK. Puede ser compuesta (varias columnas)."
+            },
+            {
+              "id": "BDD-L1-F2",
+              "front": "¿Qué es una clave foránea (FOREIGN KEY) y para qué sirve?",
+              "back": "Columna que referencia la PK de otra tabla, estableciendo una relación entre tablas. Garantiza la integridad referencial: no puedes insertar un valor en la FK que no exista en la tabla referenciada. Se puede definir ON DELETE CASCADE/SET NULL."
+            },
+            {
+              "id": "BDD-L1-F3",
+              "front": "¿Cuál es la diferencia entre WHERE y HAVING en SQL?",
+              "back": "WHERE filtra filas ANTES de agrupar (no puede usar funciones de agregación). HAVING filtra grupos DESPUÉS de GROUP BY (puede usar SUM, COUNT, AVG, etc.). Orden de ejecución: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY."
+            },
+            {
+              "id": "BDD-L1-F4",
+              "front": "¿Qué son los JOINs en SQL y cuáles son los principales tipos?",
+              "back": "INNER JOIN: solo filas con coincidencia en ambas tablas. LEFT JOIN: todas las filas de la tabla izquierda + coincidencias derecha (NULL si no hay). RIGHT JOIN: inverso al LEFT. FULL OUTER JOIN: todas las filas de ambas tablas. CROSS JOIN: producto cartesiano."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "BDD-L1-Q1",
+              "question": "¿Cuál de las siguientes cláusulas SQL se ejecuta ANTES de GROUP BY?",
+              "options": ["HAVING", "ORDER BY", "WHERE", "SELECT"],
+              "correct": 2,
+              "explanation": "El orden de ejecución SQL es: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE filtra filas individuales antes de agrupar."
+            },
+            {
+              "id": "BDD-L1-Q2",
+              "question": "¿Qué tipo de JOIN devuelve solo las filas que tienen coincidencia en AMBAS tablas?",
+              "options": ["LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN", "INNER JOIN"],
+              "correct": 3,
+              "explanation": "INNER JOIN devuelve solo las filas donde existe correspondencia en ambas tablas. Si no hay match, la fila no aparece en el resultado."
+            },
+            {
+              "id": "BDD-L1-Q3",
+              "question": "¿Qué restricción garantiza que una columna no puede contener valores duplicados?",
+              "options": ["NOT NULL", "UNIQUE", "CHECK", "DEFAULT"],
+              "correct": 1,
+              "explanation": "La restricción UNIQUE garantiza que todos los valores de una columna sean distintos. PRIMARY KEY también implica unicidad, pero además requiere NOT NULL."
+            }
+          ]
+        },
+        {
+          "id": "BDD-L2",
+          "title": "Transacciones, ACID y Concurrencia",
+          "xpReward": 40,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "BDD-L2-F1",
+              "front": "¿Qué significan las propiedades ACID de las transacciones?",
+              "back": "A: Atomicidad (todo o nada, sin estados intermedios). C: Consistencia (la BD pasa de un estado válido a otro válido). I: Aislamiento (las transacciones concurrentes no se interfieren). D: Durabilidad (los cambios committed son permanentes incluso ante fallos)."
+            },
+            {
+              "id": "BDD-L2-F2",
+              "front": "¿Qué son los niveles de aislamiento en SQL y cuáles son?",
+              "back": "Controlan cuánto ve una transacción de los cambios de otras. Niveles: READ UNCOMMITTED (ve dirty reads), READ COMMITTED (estándar PG/Oracle), REPEATABLE READ (estándar MySQL), SERIALIZABLE (máximo aislamiento, sin anomalías). A mayor nivel, mayor consistencia pero menor concurrencia."
+            },
+            {
+              "id": "BDD-L2-F3",
+              "front": "¿Qué son COMMIT y ROLLBACK?",
+              "back": "COMMIT: confirma definitivamente los cambios de la transacción actual, haciéndolos permanentes y visibles. ROLLBACK: deshace todos los cambios de la transacción actual, volviendo al estado anterior. SAVEPOINT permite rollback parcial."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "BDD-L2-Q1",
+              "question": "¿Qué propiedad ACID garantiza que los cambios persisten incluso si el sistema falla después de un COMMIT?",
+              "options": ["Atomicidad", "Consistencia", "Aislamiento", "Durabilidad"],
+              "correct": 3,
+              "explanation": "La Durabilidad garantiza que una vez que una transacción ha sido confirmada (COMMIT), los cambios son permanentes incluso ante fallos del sistema."
+            },
+            {
+              "id": "BDD-L2-Q2",
+              "question": "¿Qué comando SQL deshace todos los cambios de la transacción actual?",
+              "options": ["COMMIT", "UNDO", "ROLLBACK", "RESET"],
+              "correct": 2,
+              "explanation": "ROLLBACK deshace todos los cambios realizados desde el inicio de la transacción o desde el último SAVEPOINT, restaurando el estado anterior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SAD",
+      "title": "Seguridad y Alta Disponibilidad",
+      "shortTitle": "SAD",
+      "year": 2,
+      "icon": "🔒",
+      "color": "#EF4444",
+      "difficulty": 5,
+      "difficultyLabel": "Medio",
+      "description": "Criptografía, PKI, cortafuegos, VPNs, sistemas de detección de intrusos y alta disponibilidad.",
+      "levels": [
+        {
+          "id": "SAD-L1",
+          "title": "Criptografía y PKI",
+          "xpReward": 25,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SAD-L1-F1",
+              "front": "¿Qué diferencia hay entre criptografía simétrica y asimétrica?",
+              "back": "Simétrica: misma clave para cifrar y descifrar (AES, DES). Rápida, pero problema de distribución de clave. Asimétrica: par de claves (pública cifra/verifica, privada descifra/firma). RSA, ECC. Más lenta pero resuelve distribución. TLS/HTTPS combina ambas."
+            },
+            {
+              "id": "SAD-L1-F2",
+              "front": "¿Qué es una PKI (Public Key Infrastructure)?",
+              "back": "Infraestructura de clave pública: conjunto de hardware, software, políticas y procedimientos para crear, gestionar y revocar certificados digitales. Componentes: CA (Autoridad Certificadora), RA (Autoridad de Registro), CRL (Lista de Certificados Revocados), OCSP."
+            },
+            {
+              "id": "SAD-L1-F3",
+              "front": "¿Qué es una firma digital y qué garantiza?",
+              "back": "Hash del mensaje cifrado con la clave privada del emisor. Garantiza: Autenticación (quien dice ser), Integridad (no modificado), No repudio (no puede negar haberlo enviado). El receptor verifica con la clave pública del emisor."
+            },
+            {
+              "id": "SAD-L1-F4",
+              "front": "¿Qué es el protocolo TLS y cómo funciona el handshake?",
+              "back": "TLS (Transport Layer Security): protocolo de seguridad sobre TCP. Handshake: 1.ClientHello (versión+cipher suites), 2.ServerHello+Certificado, 3.Verificación certificado, 4.Intercambio de clave (ECDHE), 5.Finished (todo cifrado desde aquí). Establece claves de sesión simétricas."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SAD-L1-Q1",
+              "question": "¿Qué algoritmo de cifrado simétrico es el estándar actual recomendado por NIST?",
+              "options": ["DES", "3DES", "AES", "RSA"],
+              "correct": 2,
+              "explanation": "AES (Advanced Encryption Standard) es el estándar NIST desde 2001. Soporta claves de 128, 192 y 256 bits. RSA es asimétrico."
+            },
+            {
+              "id": "SAD-L1-Q2",
+              "question": "¿Qué garantiza la firma digital además de la autenticación?",
+              "options": ["Confidencialidad", "No repudio e integridad", "Solo integridad", "Disponibilidad"],
+              "correct": 1,
+              "explanation": "La firma digital garantiza Autenticación, Integridad y No Repudio. La confidencialidad la proporciona el cifrado, no la firma."
+            },
+            {
+              "id": "SAD-L1-Q3",
+              "question": "¿Qué componente de PKI emite y firma los certificados digitales?",
+              "options": ["RA (Registration Authority)", "CA (Certificate Authority)", "CRL", "OCSP"],
+              "correct": 1,
+              "explanation": "La CA (Certification Authority) es quien emite y firma los certificados digitales. La RA gestiona las solicitudes pero delega la firma en la CA."
+            }
+          ]
+        },
+        {
+          "id": "SAD-L2",
+          "title": "Cortafuegos y DMZ",
+          "xpReward": 35,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SAD-L2-F1",
+              "front": "¿Qué diferencia hay entre un firewall de filtrado de paquetes y uno de inspección stateful?",
+              "back": "Filtrado de paquetes: examina cada paquete independientemente (IP, puerto, protocolo). Sin contexto de sesión. Stateful: mantiene tabla de conexiones activas, examina paquetes en contexto de la sesión. Detecta ataques que el filtrado simple no puede."
+            },
+            {
+              "id": "SAD-L2-F2",
+              "front": "¿Qué es una DMZ (Zona Desmilitarizada) y para qué sirve?",
+              "back": "Segmento de red entre la red interna (LAN) e Internet, con nivel de seguridad intermedio. Aloja servidores accesibles desde Internet (web, email, DNS) aislados de la LAN interna. Si un servidor DMZ es comprometido, el atacante no accede directamente a la LAN."
+            },
+            {
+              "id": "SAD-L2-F3",
+              "front": "¿Qué son iptables y cuáles son sus cadenas principales?",
+              "back": "Herramienta de cortafuegos en Linux (netfilter). Cadenas principales en tabla filter: INPUT (paquetes destinados al sistema), OUTPUT (paquetes originados en el sistema), FORWARD (paquetes que atraviesan el sistema). Políticas: ACCEPT, DROP, REJECT."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SAD-L2-Q1",
+              "question": "¿Cuál es la principal ventaja de un firewall stateful sobre uno de filtrado de paquetes?",
+              "options": ["Es más rápido", "Mantiene estado de las conexiones y detecta anomalías", "Consume menos memoria", "Es más fácil de configurar"],
+              "correct": 1,
+              "explanation": "El firewall stateful mantiene una tabla de conexiones activas, permitiendo detectar paquetes que no corresponden a ninguna sesión legítima, bloqueando ataques más sofisticados."
+            },
+            {
+              "id": "SAD-L2-Q2",
+              "question": "¿En qué zona se colocan los servidores web accesibles desde Internet en una arquitectura con DMZ?",
+              "options": ["LAN interna", "En Internet directamente", "En la DMZ", "En la VLAN de gestión"],
+              "correct": 2,
+              "explanation": "Los servidores públicos (web, correo, DNS) se ubican en la DMZ, separados de la LAN interna. Así, si son comprometidos, no dan acceso directo a la red interna."
+            }
+          ]
+        },
+        {
+          "id": "SAD-L3",
+          "title": "VPN e IDS/IPS",
+          "xpReward": 40,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "SAD-L3-F1",
+              "front": "¿Qué es una VPN y qué protocolos se usan habitualmente?",
+              "back": "Virtual Private Network: crea un túnel cifrado sobre una red pública para conectar redes o usuarios de forma segura. Protocolos: IPSec (capa 3, estándar empresarial), OpenVPN (SSL/TLS, código abierto), WireGuard (moderno, eficiente), L2TP/IPSec, PPTP (obsoleto, inseguro)."
+            },
+            {
+              "id": "SAD-L3-F2",
+              "front": "¿Qué diferencia hay entre IDS e IPS?",
+              "back": "IDS (Intrusion Detection System): monitoriza y alerta sobre actividad sospechosa, NO bloquea. Modo pasivo (fuera de la ruta de datos). IPS (Intrusion Prevention System): monitoriza Y bloquea activamente. Modo en línea (en la ruta de datos). Snort/Suricata pueden funcionar como ambos."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "SAD-L3-Q1",
+              "question": "¿Qué protocolo VPN es considerado obsoleto e inseguro y NO debe usarse?",
+              "options": ["IPSec", "OpenVPN", "WireGuard", "PPTP"],
+              "correct": 3,
+              "explanation": "PPTP (Point-to-Point Tunneling Protocol) tiene vulnerabilidades conocidas en su cifrado MS-CHAP y no debe usarse. WireGuard, OpenVPN e IPSec son alternativas seguras."
+            },
+            {
+              "id": "SAD-L3-Q2",
+              "question": "¿Cuál es la diferencia clave entre IDS e IPS en su posición en la red?",
+              "options": ["IDS es hardware, IPS es software", "IDS es pasivo (fuera de línea), IPS es activo (en línea)", "IDS bloquea, IPS solo detecta", "No hay diferencia"],
+              "correct": 1,
+              "explanation": "IDS opera en modo pasivo (recibe copia del tráfico, solo alerta). IPS está en línea en la ruta de datos y puede bloquear tráfico en tiempo real."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LMSGI",
+      "title": "Lenguajes de Marcas y Sistemas de Gestión de la Información",
+      "shortTitle": "LMSGI",
+      "year": 1,
+      "icon": "📄",
+      "color": "#8B5CF6",
+      "difficulty": 6,
+      "difficultyLabel": "Medio",
+      "description": "XML, HTML5, CSS3, JavaScript básico, JSON y tecnologías de acceso a datos.",
+      "levels": [
+        {
+          "id": "LMSGI-L1",
+          "title": "XML, DTD y XSD",
+          "xpReward": 20,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "LMSGI-L1-F1",
+              "front": "¿Qué diferencia hay entre XML bien formado y válido?",
+              "back": "Bien formado: cumple las reglas sintácticas XML (un elemento raíz, etiquetas cerradas, atributos entre comillas). Válido: además de bien formado, cumple con la estructura definida en un DTD o XSD (Schema). Todo XML válido es bien formado, no viceversa."
+            },
+            {
+              "id": "LMSGI-L1-F2",
+              "front": "¿Qué diferencia hay entre DTD y XSD (XML Schema)?",
+              "back": "DTD: sintaxis propia, no XML, tipos de datos limitados (solo texto). XSD: escrito en XML, soporta tipos de datos ricos (int, date, etc.), namespaces, herencia. XSD es más potente pero más verboso. DTD está en desuso."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "LMSGI-L1-Q1",
+              "question": "¿Qué significa que un documento XML está 'bien formado'?",
+              "options": ["Cumple con un DTD externo", "Sigue las reglas sintácticas básicas de XML", "Está validado por un XSD", "Tiene declaración XML al inicio"],
+              "correct": 1,
+              "explanation": "Un XML bien formado cumple las reglas sintácticas: elemento raíz único, etiquetas cerradas, atributos entre comillas, sensible a mayúsculas. Puede ser bien formado sin tener DTD/XSD."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOL",
+      "title": "Formación y Orientación Laboral",
+      "shortTitle": "FOL",
+      "year": 1,
+      "icon": "📋",
+      "color": "#F97316",
+      "difficulty": 7,
+      "difficultyLabel": "Básico",
+      "description": "Legislación laboral, contratos, seguridad en el trabajo y orientación profesional en el sector IT.",
+      "levels": [
+        {
+          "id": "FOL-L1",
+          "title": "Contrato de Trabajo y Tipos",
+          "xpReward": 15,
+          "heartsStart": 3,
+          "flashcards": [
+            {
+              "id": "FOL-L1-F1",
+              "front": "¿Cuáles son los elementos esenciales de un contrato de trabajo?",
+              "back": "1. Consentimiento (acuerdo libre entre partes). 2. Objeto (prestación de servicios). 3. Causa (retribución económica). El Estatuto de los Trabajadores regula los contratos en España. Puede ser verbal o escrito, pero el escrito es obligatorio en contratos temporales y de formación."
+            },
+            {
+              "id": "FOL-L1-F2",
+              "front": "¿Qué es el Convenio Colectivo y qué regula?",
+              "back": "Acuerdo negociado entre representantes de trabajadores (sindicatos) y empresarios de un sector/empresa. Regula: salarios, jornada laboral, vacaciones, categorías profesionales, condiciones de trabajo. Prevalece sobre el contrato individual si es más favorable al trabajador."
+            }
+          ],
+          "quiz": [
+            {
+              "id": "FOL-L1-Q1",
+              "question": "¿Qué ley regula principalmente las relaciones laborales entre trabajadores y empresarios en España?",
+              "options": ["Ley Orgánica de Protección de Datos", "Estatuto de los Trabajadores", "Ley General de Seguridad Social", "Código Civil"],
+              "correct": 1,
+              "explanation": "El Estatuto de los Trabajadores (ET) es la norma principal del Derecho Laboral español, regulando contratos, jornada, salario, despido y derechos básicos."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
